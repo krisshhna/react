@@ -7,6 +7,7 @@ import Users from './component/allComp/Users';
 import Menu from './component/menu';
 import Login from './component/main/Login';
 import CartListing from './component/main/cartlisting';
+import Courier from './component/allComp/courier';
 
 Dashboard
 function App() {
@@ -22,6 +23,7 @@ function App() {
               <Route path="/admin/orders" element={<Orders/>}></Route>
               <Route path="/admin/users" element={<Users/>}></Route>
               <Route path="/cart" element={<CartListing/>}></Route>
+              <Route path="/Courier" element={<Courier/>}></Route>
           </Routes>
         </div>
       </section>     

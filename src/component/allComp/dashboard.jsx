@@ -8,9 +8,7 @@ export const Dashboard = ()=>{
     const {token, isLoggedIn} = useSelector(state => state.auth);
     useEffect(()=>{
         CommonService.guardCheck(token.accessToken).then((res)=>{
-            console.log(res);
-            console.log(res.status);
-            console.log(res.statusCode);
+            
         }).catch((err)=>{
             if(err.response?.status === 401){
                 CommonService.refresh({refresh:token.refreshToken}).then((res)=>{

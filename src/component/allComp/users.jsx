@@ -73,7 +73,7 @@ const User = ()=>{
                         <span>{errors?.compDetails?.city?.message}</span>
                     </div>
                 </div>
-                    <button type="button" onClick={()=>append(arr)}>+ Values</button>
+                <button type="button" onClick={()=>append(arr)}>+ Values</button>
               
                     {fields.map((item, ind)=>(
                     <div className="row" key={item.id}>

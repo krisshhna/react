@@ -14,6 +14,7 @@ export const Menu = ()=>{
                 {id:5, name:'cart', label:'Cart', link:"cart", order:2, status:isLoggedIn},
                 {id:6, name:'logout', label:'Logout', order:6, status:isLoggedIn},
                 {id:7, name:'cart', label:'Cart', link:"cart", order:1, status:!isLoggedIn},
+                {id:8, name:'courier', label:'Courier', link:"courier", order:3, status:!isLoggedIn},
               ];
 
         const handleLogout = ()=>{

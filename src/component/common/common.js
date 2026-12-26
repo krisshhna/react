@@ -1,4 +1,4 @@
-import z from "zod";
+import z, { map } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useFieldArray, useForm } from "react-hook-form";
 import { useParams } from "react-router-dom";
@@ -32,6 +32,34 @@ export const userDetailSchema = z.object({ // user Details
         maxRate:z.coerce.number().positive()
     })),
 })
+
+export const allDetails = ()=>{
+    let allRec = ['genOrder','genMethod','canOrder','canMethod','trackOrder','trackMethod','refreshOrder','refreshMethod'];
+    return z.tuple(allRec.map((item)=>z.object({
+        name:   z.string().default(item).optional(),
+        values: z.string().min(1,' required'),
+        type:   z.string().optional()
+    })))
+}
+
+export const courierSchema = z.object({
+    partnerName:    z.string().min(1,'Name is required'),
+    partnerCode:    z.string().min(1,'Code is required'),
+    prefix:         z.string().min(1,'prefix is required'),
+    integration:    z.string().min(1,'Integration is required.'),
+    baseUrl:        z.string().min(1,'Baseurl is required.'),
+    apiEndPoint:    allDetails(),
+    authDetail:     z.object({
+        userName:   z.string().min(1, 'UserName is required'),
+        password:   z.string().min(1, 'Password is required'),
+        secretKey:  z.string().min(1,'Secret Key is required'),
+    }),
+    status:         z.string().default('ACTIVE'),
+    tokenDetails:   z.object({
+        accessToken:z.string().optional(),
+        refreshToken:z.string().optional(),
+    })
+});
 
 // all forms end 
 
